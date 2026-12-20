@@ -32,7 +32,7 @@
 
 Language: TypeScript
 
-Runtime Environment: Node.js (v18)
+Runtime Environment: Node.js (v26)
 
 Serverless Computing Platform: [Google Cloud Functions (2nd Gen)](https://cloud.google.com/functions)
 
@@ -69,16 +69,12 @@ Unit test 檔案位於 `src/test/` 中
 修改 `/deploy.sh` 第一行後面，改成你的 function 名稱：
 
 ```bash
-gcloud functions deploy {這裡改成你的 function 名稱} \
---gen2 \
---runtime=nodejs18 \
---region=asia-east1 \
---source=. \
---max-instances=2 \
---entry-point=handleRequest \
---trigger-http \
---allow-unauthenticated \
---no-user-output-enabled
+gcloud run deploy {這裡改成你的 function 名稱} \
+--source . \
+--function handleRequest \
+--base-image nodejs26 \
+--region asia-east1 \
+--allow-unauthenticated
 ```
 
 完成後，執行以下指令即可部署到 Cloud Function：
