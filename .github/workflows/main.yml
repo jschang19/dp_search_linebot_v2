@@ -13,7 +13,8 @@ jobs:
       - name: 安裝 Node.js 與 yarn
         uses: actions/setup-node@v3
         with:
-            node-version-file: ".nvmrc"
+            node-version: '26.15.1'
+            check-latest: true
             cache: "yarn"
       - name: install, lint, test
         run: |
@@ -34,7 +35,8 @@ jobs:
       - name: 設定 Node, yarn
         uses: actions/setup-node@v3
         with:
-            node-version-file: ".nvmrc"
+            node-version: '26.15.1'
+            check-latest: true
             cache: "yarn"
       - name: Google Auth
         id: auth
